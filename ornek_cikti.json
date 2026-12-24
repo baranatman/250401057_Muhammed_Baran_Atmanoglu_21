@@ -1,0 +1,127 @@
+{
+    "arac": "Baglanti ve Form Toplayici",
+    "ogrenci_no": "250401057",
+    "esik_baglanti": 57,
+    "kaynak_dosya": "ornek_sayfa.html",
+    "zaman": "2026-12-23 21:32:04",
+    "ozet": {
+        "toplam_baglanti": 6,
+        "toplam_form": 4,
+        "yuksek_riskli_bulgu": 3
+    },
+    "baglantilar": [
+        {
+            "href": "/anasayfa",
+            "severity": "Low",
+            "oneri": "Dahili/goreli baglanti; onemli bir risk tespit edilmedi."
+        },
+        {
+            "href": "/hakkimizda",
+            "severity": "Low",
+            "oneri": "Dahili/goreli baglanti; onemli bir risk tespit edilmedi."
+        },
+        {
+            "href": "http://test.local/eski-panel",
+            "severity": "Medium",
+            "oneri": "Baglanti sifresiz HTTP uzerinden; HTTPS surumune yonlendirin."
+        },
+        {
+            "href": "https://disortak.local/kampanya",
+            "severity": "Low",
+            "oneri": "Dis alan adina baglanti; hedefi dogrulayin (acik yonlendirme/phishing riski)."
+        },
+        {
+            "href": "mailto:destek@test.local",
+            "severity": "Low",
+            "oneri": "E-posta adresi ifsa ediliyor; spam/sosyal muhendislik riskine karsi iletisim formu tercih edin."
+        },
+        {
+            "href": "javascript:void(0)",
+            "severity": "High",
+            "oneri": "javascript: semali baglanti XSS vektoru olabilir; girdiyi dogrulayin veya kaldirin."
+        }
+    ],
+    "formlar": [
+        {
+            "action": "http://test.local/giris",
+            "method": "post",
+            "alan_sayisi": 2,
+            "alanlar": [
+                {
+                    "name": "kullanici",
+                    "type": "text"
+                },
+                {
+                    "name": "parola",
+                    "type": "password"
+                }
+            ],
+            "parola_alani": true,
+            "csrf_gizli_alan": false,
+            "severity": "Critical",
+            "oneri": "Parola alani sifresiz HTTP uzerinden gonderiliyor; action HTTPS yapilmali."
+        },
+        {
+            "action": "/arama",
+            "method": "get",
+            "alan_sayisi": 2,
+            "alanlar": [
+                {
+                    "name": "q",
+                    "type": "text"
+                },
+                {
+                    "name": "gizli_parola",
+                    "type": "password"
+                }
+            ],
+            "parola_alani": true,
+            "csrf_gizli_alan": false,
+            "severity": "High",
+            "oneri": "Parola GET ile gonderiliyor ve URL'de/gunluklerde gorunur; method POST + HTTPS kullanin."
+        },
+        {
+            "action": "https://test.local/iletisim",
+            "method": "post",
+            "alan_sayisi": 3,
+            "alanlar": [
+                {
+                    "name": "csrf_token",
+                    "type": "hidden"
+                },
+                {
+                    "name": "ad",
+                    "type": "text"
+                },
+                {
+                    "name": "mesaj",
+                    "type": "text"
+                }
+            ],
+            "parola_alani": false,
+            "csrf_gizli_alan": true,
+            "severity": "Medium",
+            "oneri": "Form verisi dis alan adina gonderiliyor; hedef adres dogrulanmali."
+        },
+        {
+            "action": "https://test.local/profil",
+            "method": "post",
+            "alan_sayisi": 2,
+            "alanlar": [
+                {
+                    "name": "eposta",
+                    "type": "text"
+                },
+                {
+                    "name": "yeni_parola",
+                    "type": "password"
+                }
+            ],
+            "parola_alani": true,
+            "csrf_gizli_alan": false,
+            "severity": "Medium",
+            "oneri": "Parola formunda CSRF gizli alani yok; anti-CSRF token ekleyin."
+        }
+    ],
+    "sayfa_bulgulari": []
+}
